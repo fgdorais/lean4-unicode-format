@@ -12,7 +12,7 @@ def sampleChars (step : Nat) : String := Id.run do
   let mut s := ""
   for i in [0:0x110000 / step + 1] do
     let n := i * step
-    if h : n.isValidChar then
+    if h : n.IsValidChar then
       s := s.push (Char.ofNatAux n h)
   return s
 
