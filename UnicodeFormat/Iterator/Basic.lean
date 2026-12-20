@@ -197,7 +197,7 @@ private def finitenessRelation [Iterators.Finite ι Id] :
     Iterators.FinitenessRelation (DecodeIterator δ ι) Id where
   Rel := InvImage IterM.TerminationMeasures.Finite.Rel
     (fun it => it.internalState.inner.finitelyManySteps)
-  wf := InvImage.wf _ IterM.TerminationMeasures.instWellFoundedRelationFinite.wf
+  wellFounded := WellFounded.invImage _ IterM.TerminationMeasures.instWellFoundedRelationFinite.wellFounded
   subrelation h := advanced_of_successor h
 
 public instance [Iterators.Finite ι Id] : Iterators.Finite (DecodeIterator δ ι) Id :=
@@ -504,8 +504,8 @@ private def finitenessRelation [Iterators.Finite ι Id] :
   Rel := InvImage (Prod.Lex IterM.TerminationMeasures.Finite.Rel (· < ·))
     (fun it => (it.internalState.inner.finitelyManySteps,
       it.internalState.length - it.internalState.index))
-  wf := InvImage.wf _
-    (Prod.lex IterM.TerminationMeasures.instWellFoundedRelationFinite Nat.lt_wfRel).wf
+  wellFounded := WellFounded.invImage _
+    (WellFoundedRelation.prodLex IterM.TerminationMeasures.instWellFoundedRelationFinite Nat.wellFoundedRelation).wellFounded
   subrelation {it it'} h := by
     rcases successor_cases h with ⟨h1, h2⟩ | ⟨_, h2⟩
     · show Prod.Lex _ _ (_, _) (_, _)
