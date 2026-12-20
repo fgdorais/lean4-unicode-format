@@ -34,7 +34,7 @@ public def decodeChar {β : Type} (it : Iter (α := ι) UInt32)
     (error : DecodeError.Kind → (rest : Iter (α := ι) UInt32) → Advanced rest it → β)
     (done : Unit → β) : β :=
   nextToken it (fun r h u =>
-    if hu : u.isValidChar then yield r h ⟨u, hu⟩ else error .notScalarValue r h) done
+    if hu : u.IsValidChar then yield r h ⟨u, hu⟩ else error .notScalarValue r h) done
 
 public instance : Decoder UTF32 UInt32 Char where
   replacement _ := '\uFFFD'

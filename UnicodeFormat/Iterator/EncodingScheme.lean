@@ -70,7 +70,7 @@ private def decodeChar32 {β : Type} (o : ByteOrder) (it : Iter (α := ι) UInt8
     (done : Unit → β) : β :=
   ByteOrder.readUInt32 o it
     (fun r h u =>
-      if hu : u.toNat.isValidChar then yield r h ⟨u, by simpa [UInt32.isValidChar] using hu⟩
+      if hu : u.toNat.IsValidChar then yield r h ⟨u, by simpa [UInt32.IsValidChar] using hu⟩
       else error .notScalarValue r h)
     error done
 

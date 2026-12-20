@@ -76,6 +76,6 @@ public def decodeLossy (s : UInt32Array.Slice) : String :=
   Decoder.foldLossy ({} : UTF32) String.push "" s.iter
 
 /-- Whether `s` is well-formed UTF-32, that is, every code unit is a Unicode scalar value. -/
-public def validate (s : UInt32Array.Slice) : Bool := s.all (·.isValidChar)
+public def validate (s : UInt32Array.Slice) : Bool := s.all (·.IsValidChar)
 
 end Unicode.UTF32
