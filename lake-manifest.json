@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "98edfac0cdd0df78720e4b3a9bf2bf2bbc42ed02",
+   "rev": "e90d7b3752fcfb86895be10efc1c2721a4cc874d",
    "name": "«lean4-scalar-arrays»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "nightly-testing",
